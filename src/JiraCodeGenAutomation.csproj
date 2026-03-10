@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>JiraCodeGenAutomation</RootNamespace>
+    <AssemblyName>JiraCodeGenAutomation</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Official MCP C# SDK (client) — pulls in Microsoft.Extensions.AI and System.Text.Json transitively -->
+    <PackageReference Include="ModelContextProtocol" Version="0.1.0-preview.10" />
+
+    <!-- HTTP client for Anthropic/Jira/GitHub APIs -->
+    <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.3" />
+
+    <!-- Configuration -->
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="9.0.3" />
+
+    <!-- Logging -->
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.3" />
+  </ItemGroup>
+
+</Project>

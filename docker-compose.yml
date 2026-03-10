@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      # Override config via environment variables (recommended over editing appsettings.json)
+      - Jira__BaseUrl=${JIRA_BASE_URL}
+      - Jira__Username=${JIRA_USERNAME}
+      - Jira__ApiToken=${JIRA_API_TOKEN}
+      - Jira__ProjectKey=${JIRA_PROJECT_KEY}
+      - Jira__WebhookSecret=${JIRA_WEBHOOK_SECRET}
+      - Jira__TriggerStatus=${JIRA_TRIGGER_STATUS:-In Development}
+      - Claude__ApiKey=${CLAUDE_API_KEY}
+      - Claude__Model=${CLAUDE_MODEL:-claude-sonnet-4-6}
+      - Git__Provider=${GIT_PROVIDER:-GitHub}
+      - Git__PersonalAccessToken=${GIT_PAT}
+      - Git__Organization=${GIT_ORG}
+      - Git__Repository=${GIT_REPO}
+      - Git__DefaultBranch=${GIT_DEFAULT_BRANCH:-main}
+      - MCP__Enabled=${MCP_ENABLED:-true}
+      - MCP__Servers__jira__AuthToken=${JIRA_API_TOKEN}
+      - MCP__Servers__github__EnvironmentVariables__GITHUB_PERSONAL_ACCESS_TOKEN=${GIT_PAT}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # Optional: Run mcp-atlassian as a sidecar with SSE transport
+  # Enables the Jira MCP server as an SSE endpoint instead of Stdio
+  # jira-mcp:
+  #   image: python:3.11-slim
+  #   command: ["uvx", "mcp-atlassian", "--transport", "sse", "--port", "9000"]
+  #   environment:
+  #     - JIRA_URL=${JIRA_BASE_URL}
+  #     - JIRA_USERNAME=${JIRA_USERNAME}
+  #     - JIRA_API_TOKEN=${JIRA_API_TOKEN}
+  #   ports:
+  #     - "9000:9000"
+  #   restart: unless-stopped
